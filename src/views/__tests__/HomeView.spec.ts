@@ -1,4 +1,6 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
+import { createPinia, setActivePinia } from 'pinia'
+import { createMemoryHistory, createRouter } from 'vue-router'
 import { describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
 
@@ -12,6 +14,7 @@ import { useFiles } from '@/composables/useFiles'
 import { useHealth } from '@/composables/useHealth'
 import { usePeers } from '@/composables/usePeers'
 import { useStatus } from '@/composables/useStatus'
+import { useAuthStore } from '@/stores/auth'
 import HomeView from '@/views/HomeView.vue'
 
 vi.mock('@/composables/useFiles', () => ({
@@ -43,6 +46,22 @@ const filesFixture: FilesData = {
   pagination: { limit: 100, offset: 0, total: 0, has_more: false },
 }
 
+function mountHomeView() {
+  const pinia = createPinia()
+  setActivePinia(pinia)
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [
+      { path: '/', name: 'home', component: HomeView },
+      { path: '/login', name: 'login', component: { render: () => null } },
+    ],
+  })
+
+  const wrapper = mount(HomeView, { global: { plugins: [pinia, router] } })
+
+  return { wrapper, router }
+}
+
 function mockComposables(
   health: HealthData | null,
   status: StatusData | null,
@@ -62,7 +81,7 @@ describe('HomeView', () => {
   it('passes the polled health data to HealthInfo', () => {
     mockComposables(healthFixture, statusFixture, peersFixture)
 
-    const wrapper = mount(HomeView)
+    const { wrapper } = mountHomeView()
 
     expect(wrapper.findComponent(HealthInfo).props('health')).toEqual(healthFixture)
   })
@@ -70,7 +89,7 @@ describe('HomeView', () => {
   it('passes null to HealthInfo while no data is available', () => {
     mockComposables(null, null, null)
 
-    const wrapper = mount(HomeView)
+    const { wrapper } = mountHomeView()
 
     expect(wrapper.findComponent(HealthInfo).props('health')).toBeNull()
   })
@@ -78,7 +97,7 @@ describe('HomeView', () => {
   it('passes the polled status data to StatusInfo', () => {
     mockComposables(healthFixture, statusFixture, peersFixture)
 
-    const wrapper = mount(HomeView)
+    const { wrapper } = mountHomeView()
 
     expect(wrapper.findComponent(StatusInfo).props('status')).toEqual(statusFixture)
   })
@@ -86,7 +105,7 @@ describe('HomeView', () => {
   it('passes null to StatusInfo while no data is available', () => {
     mockComposables(null, null, null)
 
-    const wrapper = mount(HomeView)
+    const { wrapper } = mountHomeView()
 
     expect(wrapper.findComponent(StatusInfo).props('status')).toBeNull()
   })
@@ -94,7 +113,7 @@ describe('HomeView', () => {
   it('passes the polled peers data to PeersInfo', () => {
     mockComposables(healthFixture, statusFixture, peersFixture)
 
-    const wrapper = mount(HomeView)
+    const { wrapper } = mountHomeView()
 
     expect(wrapper.findComponent(PeersInfo).props('peers')).toEqual(peersFixture)
   })
@@ -102,7 +121,7 @@ describe('HomeView', () => {
   it('passes null to PeersInfo while no data is available', () => {
     mockComposables(null, null, null)
 
-    const wrapper = mount(HomeView)
+    const { wrapper } = mountHomeView()
 
     expect(wrapper.findComponent(PeersInfo).props('peers')).toBeNull()
   })
@@ -110,7 +129,7 @@ describe('HomeView', () => {
   it('passes the polled files data to FilesInfo', () => {
     mockComposables(healthFixture, statusFixture, peersFixture, filesFixture)
 
-    const wrapper = mount(HomeView)
+    const { wrapper } = mountHomeView()
 
     expect(wrapper.findComponent(FilesInfo).props('files')).toEqual(filesFixture)
   })
@@ -118,8 +137,22 @@ describe('HomeView', () => {
   it('passes null to FilesInfo while no data is available', () => {
     mockComposables(null, null, null)
 
-    const wrapper = mount(HomeView)
+    const { wrapper } = mountHomeView()
 
     expect(wrapper.findComponent(FilesInfo).props('files')).toBeNull()
+  })
+
+  it('clears authentication and navigates to login when logging out', async () => {
+    mockComposables(null, null, null)
+    const { wrapper, router } = mountHomeView()
+    const authStore = useAuthStore()
+    authStore.login('alice', 'secret')
+
+    await wrapper.get('.logout-button').trigger('click')
+    await flushPromises()
+
+    expect(authStore.isAuthenticated).toBe(false)
+    expect(sessionStorage.getItem('nacs-credentials')).toBeNull()
+    expect(router.currentRoute.value.name).toBe('login')
   })
 })

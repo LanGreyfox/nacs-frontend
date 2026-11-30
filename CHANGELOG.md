@@ -1,6 +1,12 @@
 # Changelog
 
-## [0.1.2] - UNRELEASED
+## [0.1.3]
+
+### Added
+
+- Added a logout button to the home view that clears the session credentials and redirects to the login page.
+
+## [0.1.2]
 
 ### Security
 

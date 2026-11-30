@@ -40,7 +40,7 @@ In development, a missing or empty `VITE_API_BASE_URL` throws an error at app st
 
 ## Authentication
 
-The API requires Basic Authentication. Users sign in on `/login` (`src/views/LoginView.vue`); the credentials are kept in `sessionStorage` by the auth store (`src/stores/auth.ts`) and are cleared when the tab is closed. A router guard in `src/router/index.ts` redirects unauthenticated users to `/login` and authenticated users away from it.
+The API requires Basic Authentication. Users sign in on `/login` (`src/views/LoginView.vue`); the credentials are kept in `sessionStorage` by the auth store (`src/stores/auth.ts`) and are cleared when the tab is closed or the user logs out from the home view (`src/views/HomeView.vue`). A router guard in `src/router/index.ts` redirects unauthenticated users to `/login` and authenticated users away from it.
 
 The login form verifies the credentials with `GET /api/v1/status` (`fetchStatus` in `src/api/backend.ts`). Only after a successful response are they stored and the user is redirected to the home view; otherwise an error is shown on the login page.
 
