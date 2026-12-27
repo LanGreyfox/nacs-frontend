@@ -38,7 +38,7 @@ describe('router guard', () => {
   it('redirects authenticated users away from login', async () => {
     const router = await freshRouter()
     useAuthStore().login('alice', 'secret')
-    await router.push('/about')
+    await router.push('/')
 
     await router.push('/login')
 

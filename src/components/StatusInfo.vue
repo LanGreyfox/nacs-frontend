@@ -24,11 +24,11 @@ const peerIdChunks = (peerId: string) => peerId.match(/.{1,12}/g) ?? []
 </script>
 
 <template>
-  <section class="status-info" aria-labelledby="status-heading">
-    <header class="status-header">
+  <section class="status-info card" aria-labelledby="status-heading">
+    <header class="status-header card-header">
       <div>
         <p class="eyebrow">Sync</p>
-        <h1 id="status-heading">Status</h1>
+        <h1 id="status-heading" class="card-title">Status</h1>
       </div>
       <span class="endpoint">GET /api/v1/status</span>
     </header>
@@ -38,16 +38,16 @@ const peerIdChunks = (peerId: string) => peerId.match(/.{1,12}/g) ?? []
       {{ status ? 'Status available' : 'Status unavailable' }}
     </p>
 
-    <dl class="status-details">
-      <div class="status-row">
+    <dl class="status-details detail-list">
+      <div class="status-row detail-row">
         <dt>Sync</dt>
         <dd>{{ status ? (status.sync.is_active ? 'Active' : 'Idle') : '—' }}</dd>
       </div>
-      <div class="status-row">
+      <div class="status-row detail-row">
         <dt>Queue length</dt>
         <dd>{{ status?.sync.queue_length ?? '—' }}</dd>
       </div>
-      <div class="status-row">
+      <div class="status-row detail-row">
         <dt>Peers connected</dt>
         <dd>{{ status?.peers_connected ?? '—' }}</dd>
       </div>
@@ -86,106 +86,56 @@ const peerIdChunks = (peerId: string) => peerId.match(/.{1,12}/g) ?? []
 </template>
 
 <style scoped>
-.status-info {
-  margin: 0;
-  padding: 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-background-soft);
-}
-
-.status-header,
-.status-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.eyebrow {
-  color: var(--color-text);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-}
-
-h1 {
-  color: var(--color-heading);
-  font-size: 1.75rem;
-  font-weight: 600;
-}
-
-h2 {
-  color: var(--color-heading);
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.endpoint {
-  padding: 0.25rem 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  color: var(--color-text);
-  font-family: monospace;
-  font-size: 0.875rem;
-}
-
-.connection-state {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 1.5rem 0 1rem;
-  color: #8a5a00;
-}
-
-.connection-state.available {
-  color: #187448;
-}
-
-.status-indicator {
-  width: 0.625rem;
-  height: 0.625rem;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.status-details {
-  border-top: 1px solid var(--color-border);
-}
-
-.status-row {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-dt {
-  color: var(--color-text);
-}
-
-dd {
-  color: var(--color-heading);
-  font-family: monospace;
-  text-align: right;
-}
-
 .transfer {
   margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--nacs-border);
+  border-radius: var(--nacs-radius-sm);
+  background: rgba(9, 21, 36, 0.35);
+}
+
+.transfer h2 {
+  margin-bottom: 0.25rem;
+  color: var(--nacs-text);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .transfer-path {
-  color: var(--color-heading);
-  font-family: monospace;
+  color: var(--nacs-text);
+  font-family: var(--font-mono);
   overflow-wrap: anywhere;
 }
 
 .transfer-meta {
-  color: var(--color-text);
+  color: var(--nacs-text-muted);
   font-size: 0.875rem;
   overflow-wrap: anywhere;
 }
 
 progress {
   width: 100%;
+  height: 0.5rem;
   margin: 0.5rem 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(9, 21, 36, 0.6);
+  appearance: none;
+}
+
+progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: rgba(9, 21, 36, 0.6);
+}
+
+progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--nacs-accent-gradient);
+}
+
+progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--nacs-accent-gradient);
 }
 </style>

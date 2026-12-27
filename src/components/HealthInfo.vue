@@ -23,11 +23,11 @@ const formatUptime = (seconds: number) => {
 </script>
 
 <template>
-  <section class="health-info" aria-labelledby="health-heading">
-    <header class="health-header">
+  <section class="health-info card" aria-labelledby="health-heading">
+    <header class="health-header card-header">
       <div>
         <p class="eyebrow">Service</p>
-        <h1 id="health-heading">Health</h1>
+        <h1 id="health-heading" class="card-title">Health</h1>
       </div>
       <span class="endpoint">GET /health</span>
     </header>
@@ -37,97 +37,19 @@ const formatUptime = (seconds: number) => {
       {{ health ? 'Service available' : 'API not connected' }}
     </p>
 
-    <dl class="health-details">
-      <div class="health-row">
+    <dl class="health-details detail-list">
+      <div class="health-row detail-row">
         <dt>Status</dt>
         <dd>{{ health?.status ?? '—' }}</dd>
       </div>
-      <div class="health-row">
+      <div class="health-row detail-row">
         <dt>Version</dt>
         <dd>{{ health?.version ?? '—' }}</dd>
       </div>
-      <div class="health-row">
+      <div class="health-row detail-row">
         <dt>Uptime</dt>
         <dd>{{ health ? formatUptime(health.uptime_seconds) : '—' }}</dd>
       </div>
     </dl>
   </section>
 </template>
-
-<style scoped>
-.health-info {
-  margin: 0;
-  padding: 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-background-soft);
-}
-
-.health-header,
-.health-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.eyebrow {
-  color: var(--color-text);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-}
-
-h1 {
-  color: var(--color-heading);
-  font-size: 1.75rem;
-  font-weight: 600;
-}
-
-.endpoint {
-  padding: 0.25rem 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  color: var(--color-text);
-  font-family: monospace;
-  font-size: 0.875rem;
-}
-
-.connection-state {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 1.5rem 0 1rem;
-  color: #8a5a00;
-}
-
-.connection-state.available {
-  color: #187448;
-}
-
-.status-indicator {
-  width: 0.625rem;
-  height: 0.625rem;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.health-details {
-  border-top: 1px solid var(--color-border);
-}
-
-.health-row {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-dt {
-  color: var(--color-text);
-}
-
-dd {
-  color: var(--color-heading);
-  font-family: monospace;
-  text-align: right;
-}
-</style>

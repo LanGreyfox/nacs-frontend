@@ -1,19 +1,35 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+import { RouterLink, RouterView, useRouter } from 'vue-router'
+
+import BackgroundDecor from '@/components/BackgroundDecor.vue'
+import { useAuthStore } from '@/stores/auth'
+
+const auth = useAuthStore()
+const router = useRouter()
+
+async function onLogout() {
+  auth.logout()
+  await router.push({ name: 'login' })
+}
 </script>
 
 <template>
-  <header v-if="false">
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+  <BackgroundDecor />
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+  <header v-if="auth.isAuthenticated" class="app-header">
+    <div class="app-header-inner">
+      <RouterLink to="/" class="brand">
+        <img class="brand-icon" src="/icon.svg" alt="" width="36" height="36" />
+        <span class="brand-text">
+          <span class="brand-name">NACS</span>
+          <span class="brand-subtitle">Network Attached Client Storage</span>
+        </span>
+      </RouterLink>
 
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
+      <div class="session">
+        <span class="session-user">{{ auth.credentials?.username }}</span>
+        <button type="button" class="btn-ghost" @click="onLogout">Log out</button>
+      </div>
     </div>
   </header>
 
@@ -21,65 +37,80 @@ import HelloWorld from './components/HelloWorld.vue'
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--nacs-border);
+  background: rgba(9, 21, 36, 0.72);
+  backdrop-filter: blur(12px);
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-nav {
+.app-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem clamp(1rem, 3vw, 2.5rem);
 }
 
-nav a.router-link-exact-active {
-  color: var(--color-text);
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  color: var(--nacs-text);
 }
 
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
+.brand:hover {
+  color: var(--nacs-text);
 }
 
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
+.brand-icon {
+  flex: 0 0 auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 18px rgba(112, 222, 219, 0.25);
 }
 
-nav a:first-of-type {
-  border: 0;
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+.brand-name {
+  color: var(--nacs-text);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+.brand-subtitle {
+  overflow: hidden;
+  color: var(--nacs-text-muted);
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+.session {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 0 0 auto;
+  font-size: 0.875rem;
+}
 
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
+.session-user {
+  color: var(--nacs-text-muted);
+}
 
-    padding: 1rem 0;
-    margin-top: 1rem;
+@media (max-width: 640px) {
+  .brand-subtitle {
+    display: none;
   }
 }
 </style>
