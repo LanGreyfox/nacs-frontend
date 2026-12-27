@@ -27,14 +27,16 @@ const { status } = useStatus()
 
 <style scoped>
 main {
-  box-sizing: border-box;
-  padding: 1.5rem;
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 3rem;
 }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, 24rem);
-  justify-content: space-between;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   align-items: start;
   gap: 1.5rem;
   margin-bottom: 1.5rem;

@@ -37,11 +37,11 @@ onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <section class="files-info" aria-labelledby="files-heading">
-    <header class="files-header">
+  <section class="files-info card" aria-labelledby="files-heading">
+    <header class="files-header card-header">
       <div>
         <p class="eyebrow">Storage</p>
-        <h1 id="files-heading">Files</h1>
+        <h1 id="files-heading" class="card-title">Files</h1>
       </div>
       <span class="endpoint">GET /api/v1/files</span>
     </header>
@@ -51,18 +51,20 @@ onBeforeUnmount(() => observer?.disconnect())
       {{ files ? 'Files available' : 'Files unavailable' }}
     </p>
 
-    <dl class="files-details">
-      <div class="files-row">
+    <dl class="files-details detail-list">
+      <div class="files-row detail-row">
         <dt>Loaded</dt>
         <dd>{{ files ? `${files.resources.length} of ${files.pagination.total}` : '—' }}</dd>
       </div>
-      <div class="files-row">
+      <div class="files-row detail-row">
         <dt>Tombstones</dt>
         <dd>{{ files ? files.tombstones.length : '—' }}</dd>
       </div>
     </dl>
 
-    <FileTreeNode v-if="tree.length > 0" :nodes="tree" class="file-tree" />
+    <div v-if="tree.length > 0" class="tree-container">
+      <FileTreeNode :nodes="tree" class="file-tree" />
+    </div>
     <p v-else-if="files" class="files-empty">No files</p>
     <div v-if="files?.pagination.has_more" ref="sentinel" class="files-sentinel" role="status">
       Loading more files…
@@ -71,80 +73,29 @@ onBeforeUnmount(() => observer?.disconnect())
 </template>
 
 <style scoped>
-.files-info {
-  width: 100%;
+.tree-container {
+  max-height: 30rem;
+  margin-top: 1rem;
+  overflow-y: auto;
+  border: 1px solid var(--nacs-border);
+  border-radius: var(--nacs-radius-sm);
+  background: rgba(9, 21, 36, 0.3);
+}
+
+.tree-container .file-tree {
   margin: 0;
-  padding: 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-background-soft);
+  padding: 0.75rem;
 }
 
-.files-header,
-.files-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.eyebrow {
-  color: var(--color-text);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-}
-
-h1 {
-  color: var(--color-heading);
-  font-size: 1.75rem;
-  font-weight: 600;
-}
-
-.endpoint {
-  padding: 0.25rem 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  color: var(--color-text);
-  font-family: monospace;
-  font-size: 0.875rem;
-}
-
-.connection-state {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 1.5rem 0 1rem;
-  color: #8a5a00;
-}
-
-.connection-state.available {
-  color: #187448;
-}
-
-.status-indicator {
-  width: 0.625rem;
-  height: 0.625rem;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.files-details {
-  border-top: 1px solid var(--color-border);
-}
-
-.files-row {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.file-tree,
 .files-empty {
   margin-top: 1rem;
+  color: var(--nacs-text-muted);
 }
 
 .files-sentinel {
   padding: 1rem 0;
+  color: var(--nacs-accent);
+  font-size: 0.875rem;
   text-align: center;
 }
 </style>

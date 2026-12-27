@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/icon.svg" alt="NACS logo" width="128" height="128" />
+</p>
+
 # NACS Frontend
 
 Frontend for the **Network Attached Client Storage (NACS)** — a single-page application built with Vue 3, Vite and TypeScript. It communicates with the NACS backend API; in production, the API is served from the same origin as the frontend.

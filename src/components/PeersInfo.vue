@@ -13,11 +13,11 @@ const formatValue = (value: unknown): string => (value === null ? '—' : String
 </script>
 
 <template>
-  <section class="peers-info" aria-labelledby="peers-heading">
-    <header class="peers-header">
+  <section class="peers-info card" aria-labelledby="peers-heading">
+    <header class="peers-header card-header">
       <div>
         <p class="eyebrow">Network</p>
-        <h1 id="peers-heading">Peers</h1>
+        <h1 id="peers-heading" class="card-title">Peers</h1>
       </div>
       <span class="endpoint">GET /api/v1/peers</span>
     </header>
@@ -27,8 +27,8 @@ const formatValue = (value: unknown): string => (value === null ? '—' : String
       {{ peers ? 'Peers available' : 'Peers unavailable' }}
     </p>
 
-    <dl class="peers-details">
-      <div class="peers-row">
+    <dl class="peers-details detail-list">
+      <div class="peers-row detail-row">
         <dt>Connected</dt>
         <dd>{{ peers ? `${peers.peers.length} of ${peers.pagination.total}` : '—' }}</dd>
       </div>
@@ -49,92 +49,20 @@ const formatValue = (value: unknown): string => (value === null ? '—' : String
 </template>
 
 <style scoped>
-.peers-info {
-  margin: 0;
-  padding: 1.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-background-soft);
-}
-
-.peers-header,
-.peers-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.eyebrow {
-  color: var(--color-text);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-}
-
-h1 {
-  color: var(--color-heading);
-  font-size: 1.75rem;
-  font-weight: 600;
-}
-
-.endpoint {
-  padding: 0.25rem 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  color: var(--color-text);
-  font-family: monospace;
-  font-size: 0.875rem;
-}
-
-.connection-state {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 1.5rem 0 1rem;
-  color: #8a5a00;
-}
-
-.connection-state.available {
-  color: #187448;
-}
-
-.status-indicator {
-  width: 0.625rem;
-  height: 0.625rem;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.peers-details {
-  border-top: 1px solid var(--color-border);
-}
-
-.peers-row {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-dt {
-  color: var(--color-text);
-}
-
-dd {
-  color: var(--color-heading);
-  font-family: monospace;
-  text-align: right;
-}
-
 .peer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.peer-item + .peer-item {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--color-border);
+.peer-item {
+  padding: 0.75rem;
+  border: 1px solid var(--nacs-border);
+  border-radius: var(--nacs-radius-sm);
+  background: rgba(9, 21, 36, 0.35);
 }
 
 .peer-row {
@@ -145,12 +73,19 @@ dd {
   padding: 0.25rem 0;
 }
 
+.peer-row dt {
+  color: var(--nacs-text-muted);
+}
+
 .peer-row dd {
+  color: var(--nacs-text);
+  font-family: var(--font-mono);
+  text-align: right;
   overflow-wrap: anywhere;
 }
 
 .peer-empty {
   margin: 1rem 0 0;
-  color: var(--color-text);
+  color: var(--nacs-text-muted);
 }
 </style>

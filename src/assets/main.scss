@@ -1,35 +1,198 @@
 @use './base.scss';
 
 #app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-a,
-.green {
+a {
+  color: var(--nacs-accent);
   text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+  transition: color 0.2s ease;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+a:hover {
+  color: var(--nacs-accent-bright);
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+button,
+input {
+  font: inherit;
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+/* Shared layout primitives */
+
+.card {
+  position: relative;
+  padding: 1.5rem;
+  border: 1px solid var(--nacs-border);
+  border-radius: var(--nacs-radius-md);
+  background: linear-gradient(160deg, rgba(23, 44, 70, 0.86), rgba(16, 36, 58, 0.92));
+  box-shadow: var(--nacs-shadow-card);
+  backdrop-filter: blur(6px);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eyebrow {
+  color: var(--nacs-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card-title {
+  color: var(--nacs-text);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.endpoint {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--nacs-border);
+  border-radius: var(--nacs-radius-sm);
+  color: var(--nacs-text-muted);
+  background: rgba(9, 21, 36, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.connection-state {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.25rem 0 1rem;
+  color: var(--nacs-warning);
+  font-size: 0.875rem;
+}
+
+.connection-state.available {
+  color: var(--nacs-success);
+}
+
+.status-indicator {
+  width: 0.625rem;
+  height: 0.625rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.detail-list {
+  border-top: 1px solid var(--nacs-border);
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--nacs-border);
+}
+
+.detail-row dt {
+  color: var(--nacs-text-muted);
+}
+
+.detail-row dd {
+  color: var(--nacs-text);
+  font-family: var(--font-mono);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Buttons */
+
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--nacs-radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-primary {
+  border: 1px solid transparent;
+  color: var(--nacs-text-inverted);
+  background: var(--nacs-accent-gradient);
+  box-shadow: 0 6px 18px rgba(39, 164, 204, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(39, 164, 204, 0.45);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--nacs-border-strong);
+  color: var(--nacs-text);
+  background: transparent;
+  font-size: 0.875rem;
+}
+
+.btn-ghost:hover {
+  border-color: var(--nacs-accent);
+  color: var(--nacs-accent-bright);
+  background: rgba(112, 222, 219, 0.08);
+}
+
+/* Form controls */
+
+.text-input {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--nacs-border-strong);
+  border-radius: var(--nacs-radius-sm);
+  color: var(--nacs-text);
+  background: rgba(9, 21, 36, 0.55);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.text-input:hover {
+  border-color: rgba(112, 222, 219, 0.55);
+}
+
+.text-input:focus {
+  border-color: var(--nacs-accent);
+  box-shadow: 0 0 0 3px rgba(112, 222, 219, 0.18);
+  outline: none;
+}
+
+.alert-error {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid rgba(242, 119, 122, 0.45);
+  border-radius: var(--nacs-radius-sm);
+  color: var(--nacs-danger);
+  background: rgba(242, 119, 122, 0.1);
+  font-size: 0.875rem;
 }
